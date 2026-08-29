@@ -1,0 +1,176 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080B14" />
+      <stop offset="50%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#050811" />
+    </linearGradient>
+    <linearGradient id="goldPath" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.2" />
+      <stop offset="30%" stop-color="#FBBF24" stop-opacity="0.9" />
+      <stop offset="70%" stop-color="#F59E0B" stop-opacity="1" />
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0.3" />
+    </linearGradient>
+    <linearGradient id="cyanAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+    <linearGradient id="goldText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="50%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#FBBF24" />
+    </linearGradient>
+    
+    <!-- Glow Filters -->
+    <filter id="glowGold" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <!-- Grid Pattern -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.8" opacity="0.4" />
+    </pattern>
+  </defs>
+
+  <style>
+    .title-text {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 800;
+      font-size: 44px;
+      letter-spacing: -0.5px;
+    }
+    .subtitle-text {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 500;
+      font-size: 19px;
+      fill: #94A3B8;
+    }
+    .tag-pill {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+    .pulse-node {
+      animation: pulse 3s ease-in-out infinite alternate;
+    }
+    .dash-flow {
+      stroke-dasharray: 8, 12;
+      animation: dashMove 20s linear infinite;
+    }
+    .float-slow {
+      animation: float 6s ease-in-out infinite alternate;
+    }
+    @keyframes pulse {
+      0% { r: 6px; opacity: 0.7; }
+      100% { r: 10px; opacity: 1; filter: drop-shadow(0 0 12px #F59E0B); }
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -1000; }
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-8px); }
+    }
+  </style>
+
+  <!-- Background Base -->
+  <rect width="1200" height="360" rx="16" fill="url(#bgGradient)" />
+  <rect width="1200" height="360" rx="16" fill="url(#grid)" />
+
+  <!-- Ambient Glow Spheres -->
+  <circle cx="150" cy="180" r="160" fill="#F59E0B" opacity="0.08" filter="blur(60px)" />
+  <circle cx="1050" cy="180" r="180" fill="#06B6D4" opacity="0.08" filter="blur(60px)" />
+
+  <!-- Dynamic Curved Golden Path Lines (Representing Golden Paths & Platform Pipelines) -->
+  <g opacity="0.85">
+    <!-- Stream 1 -->
+    <path d="M -50 290 Q 250 320, 480 220 T 920 180 T 1250 80" fill="none" stroke="url(#goldPath)" stroke-width="4" filter="url(#glowGold)" />
+    <path d="M -50 290 Q 250 320, 480 220 T 920 180 T 1250 80" fill="none" stroke="#FEF08A" stroke-width="1.5" class="dash-flow" />
+
+    <!-- Stream 2 (Cyan Infrastructure Foundation) -->
+    <path d="M -50 100 Q 300 40, 600 160 T 1100 280 T 1250 300" fill="none" stroke="url(#cyanAccent)" stroke-width="2.5" opacity="0.5" filter="url(#glowCyan)" />
+    <path d="M -50 100 Q 300 40, 600 160 T 1100 280 T 1250 300" fill="none" stroke="#67E8F9" stroke-width="1" stroke-dasharray="6, 14" opacity="0.8" class="dash-flow" style="animation-duration: 25s;" />
+  </g>
+
+  <!-- Interactive Nodes / Portals Along the Path -->
+  <g>
+    <!-- Node 1 -->
+    <circle cx="260" cy="275" r="7" fill="#F59E0B" class="pulse-node">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="2.5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="260" cy="275" r="14" fill="none" stroke="#FBBF24" stroke-width="1.5" opacity="0.4">
+      <animate attributeName="r" values="10;22;10" dur="2.5s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.6;0;0.6" dur="2.5s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Node 2 (Center Intersection) -->
+    <circle cx="680" cy="180" r="8" fill="#FBBF24" class="pulse-node">
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="680" cy="180" r="18" fill="none" stroke="#F59E0B" stroke-width="1.5" opacity="0.5">
+      <animate attributeName="r" values="12;28;12" dur="3s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Node 3 -->
+    <circle cx="1020" cy="145" r="7" fill="#06B6D4" class="pulse-node">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="1020" cy="145" r="15" fill="none" stroke="#38BDF8" stroke-width="1.5" opacity="0.4">
+      <animate attributeName="r" values="10;24;10" dur="2s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.7;0;0.7" dur="2s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- Left Side Badges Pill -->
+  <g transform="translate(100, 52)">
+    <rect width="220" height="30" rx="15" fill="#1E293B" stroke="#334155" stroke-width="1" />
+    <circle cx="16" cy="15" r="5" fill="#10B981" />
+    <text x="28" y="20" fill="#E2E8F0" class="tag-pill">PLATFORM ENGINEERING</text>
+  </g>
+
+  <!-- Main Banner Header Content -->
+  <g transform="translate(100, 140)">
+    <!-- Title -->
+    <text x="0" y="0" fill="url(#goldText)" class="title-text" filter="url(#glowGold)">
+      Awesome Golden Path Platform 🚀
+    </text>
+    
+    <!-- Subtitle -->
+    <text x="0" y="42" class="subtitle-text">
+      Curated Ecosystem of Internal Developer Platforms (IDP) &amp; Self-Service Golden Paths
+    </text>
+
+    <!-- Description Highlights -->
+    <text x="0" y="74" font-family="system-ui, sans-serif" font-size="14.5" fill="#64748B" font-weight="500">
+      ⚡ Developer Portals · 🛠️ Platform Orchestration · 📦 Service Catalogs · 🛡️ Guardrails &amp; Maturity
+    </text>
+  </g>
+
+  <!-- Right Floating Tech Badges / Hologram Cards -->
+  <g transform="translate(860, 65)" class="float-slow">
+    <!-- Card 1: IDP Core -->
+    <rect x="0" y="0" width="240" height="68" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.2" opacity="0.9" />
+    <rect x="12" y="14" width="38" height="38" rx="8" fill="#F59E0B" opacity="0.15" />
+    <text x="23" y="39" font-size="20">✨</text>
+    <text x="60" y="32" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Self-Service Portals</text>
+    <text x="60" y="49" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5" font-weight="500">Zero-Friction Workflows</text>
+
+    <!-- Card 2: Control Plane -->
+    <rect x="25" y="85" width="240" height="68" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.2" opacity="0.9" />
+    <rect x="37" y="99" width="38" height="38" rx="8" fill="#06B6D4" opacity="0.15" />
+    <text x="48" y="124" font-size="20">⚓</text>
+    <text x="85" y="117" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Cloud Control Planes</text>
+    <text x="85" y="134" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11.5" font-weight="500">Kubernetes &amp; Score / IaC</text>
+  </g>
+
+  <!-- Bottom Accent Border Line -->
+  <rect x="0" y="356" width="1200" height="4" fill="url(#goldText)" />
+</svg>
