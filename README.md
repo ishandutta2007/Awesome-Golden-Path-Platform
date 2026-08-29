@@ -68,7 +68,7 @@ The table below is sorted in descending order by **Company Scale / Estimated Val
 
 > Open-source software forms the cornerstone of modern platform engineering. Below is the curated list of the most prominent open-source projects for building developer portals, orchestrators, policy guardrails, GitOps engines, and control planes, **sorted in descending order by GitHub Star count**:
 
-| Project & Repository | GitHub Stars | Category | Description |
+| Project & Repository | GitHub_Stars | Category | Description |
 | :--- | :--- | :--- | :--- |
 | **[Backstage](https://github.com/backstage/backstage)** 🎭 | [![GitHub stars](https://img.shields.io/github/stars/backstage/backstage?style=social&color=white)](https://github.com/backstage/backstage/stargazers) | Developer Portal & Catalog | CNCF graduated open-source framework created by Spotify for building customizable developer portals, software catalogs, Software Templates (scaffolders), and TechDocs. |
 | **[OpenTofu](https://github.com/opentofu/opentofu)** 🧱 | [![GitHub stars](https://img.shields.io/github/stars/opentofu/opentofu?style=social&color=white)](https://github.com/opentofu/opentofu/stargazers) | Infrastructure as Code | Open-source, community-driven fork of Terraform (under the Linux Foundation) for declarative multi-cloud infrastructure provisioning behind self-service golden paths. |
